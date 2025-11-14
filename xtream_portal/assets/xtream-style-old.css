@@ -1,0 +1,65 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f8f8;
+  color: #222;
+  margin: 20px;
+}
+
+h1, h2, h3, h4 {
+  color: #333;
+}
+
+input, select, button {
+  margin: 5px 0;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+button {
+  background-color: #0078d4;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button:hover {
+  background-color: #005fa3;
+}
+
+.tab {
+  display: none;
+  padding: 15px;
+  border: 1px solid #ccc;
+  background-color: white;
+  border-radius: 6px;
+}
+
+#testProgressBar {
+  width: 100%;
+  background-color: #ddd;
+  height: 20px;
+  margin-top: 10px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#testProgressFill {
+  height: 100%;
+  width: 0%;
+  background-color: #4caf50;
+  color: white;
+  text-align: center;
+  line-height: 20px;
+  transition: width 0.5s;
+}
+
+video {
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.streamCard, .seriesCard {
+  background-color: #fff;
+  border: 1px solid #ccc;
+}

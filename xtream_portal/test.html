@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Export M3U</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .streams-box { border: 1px solid #ccc; padding: 15px; width: 400px; }
+    .stream-item { display: block; margin: 5px 0; }
+    #fileNameInput { margin-top: 10px; padding: 5px; width: 200px; }
+    #exportBtn { margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <div class="streams-box">
+    <h3>Liste des flux</h3>
+    <label class="stream-item">
+      <input type="checkbox" class="stream-checkbox" value="http://server/live/user/pass/1.m3u8"> Flux 1
+    </label>
+    <label class="stream-item">
+      <input type="checkbox" class="stream-checkbox" value="http://server/live/user/pass/2.m3u8"> Flux 2
+    </label>
+    <label class="stream-item">
+      <input type="checkbox" class="stream-checkbox" value="http://server/live/user/pass/3.m3u8"> Flux 3
+    </label>
+
+    <br>
+    <input type="text" id="fileNameInput" placeholder="Nom du fichier (ex: ma_playlist)">
+    <button id="exportBtn">Exporter en M3U</button>
+  </div>
+
+  <script>
+    function exportM3U() {
+      const checkboxes = document.querySelectorAll(".stream-checkbox:checked");
+      if (checkboxes.length === 0) {
+        alert("Aucun flux sélectionné !");
+        return;
+      }
+
+      let m3uContent = "#EXTM3U\n";
+      checkboxes.forEach(cb => {
+        const label = cb.parentElement.textContent.trim();
+        const url = cb.value;
+        m3uContent += `#EXTINF:-1,${label}\n${url}\n`;
+      });
+
+      // Nom du fichier
+      const fileNameInput = document.getElementById("fileNameInput");
+      let fileName = fileNameInput && fileNameInput.value.trim() !== "" 
+        ? fileNameInput.value.trim() 
+        : "playlist";
+
+      if (!fileName.endsWith(".m3u")) {
+        fileName += ".m3u";
+      }
+
+      // Création et téléchargement
+      const blob = new Blob([m3uContent], { type: "audio/x-mpegurl" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      alert(`Playlist exportée sous le nom "${fileName}"`);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("exportBtn").addEventListener("click", exportM3U);
+    });
+  </script>
+</body>
+</html>
